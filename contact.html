@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — Sourabh | Video Editor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root{
+            --accent:#9BD497;
+            --muted:#bfbfbf;
+            --bg:#000;
+        }
+        html,body{height:100%}
+        body{
+            margin:0;
+            background-color:var(--bg);
+            color:#fff;
+            font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            scroll-behavior:smooth;
+        }
+
+        /* NAV */
+        .navbar-brand{font-weight:700;letter-spacing:2px}
+        .navbar.navbar-dark.bg-light.bg-opacity-10{backdrop-filter: blur(6px)}
+
+        /* PAGE HERO */
+        .page-hero{
+            min-height:24vh;
+            display:flex;
+            align-items:center;
+            background:linear-gradient(180deg rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=') center/cover no-repeat;
+            padding:3.25rem 1rem;
+        }
+        .page-hero h1{font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem)}
+        .lead-muted{color:var(--muted)}
+
+        /* CONTACT CARD */
+        .contact-card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border:1px solid rgba(255,255,255,0.04);
+            border-radius:12px;
+            padding:1.25rem;
+        }
+
+        .btn-main{
+            background-color:var(--accent);
+            color:#000;
+            font-weight:600;
+            padding:10px 20px;
+            border-radius:6px;
+        }
+
+        footer a{color:var(--muted);text-decoration:none}
+        footer a:hover{color:#fff}
+
+        /* small helpers */
+        .form-note{color:var(--muted);font-size:.9rem}
+
+        @media(min-width:992px){
+            .page-hero{padding:5rem 2rem}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-light bg-opacity-10 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SOURABH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="about.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link text-light active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="page-hero mt-5">
+        <div class="container">
+            <h1>Contact — Let's start your project</h1>
+            <p class="lead-muted mb-0">Send your name, mobile number and email — I'll get back to you shortly.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="contact-card">
+                    <h4 class="fw-bold mb-3">Get in touch</h4>
+
+                    <!--
+                        NOTE: Replace FORMSPREE_ENDPOINT in the script at the bottom with your Formspree / endpoint URL.
+                        Example Formspree action: https://formspree.io/f/abcdxyz
+                        If you prefer a server handler, set the endpoint there and keep the same JSON form.
+                    -->
+                    <form id="contactForm" novalidate>
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Full name</label>
+                            <input id="name" name="name" type="text" class="form-control bg-transparent text-light border-1" placeholder="Your name" required>
+                            <div class="invalid-feedback">Please enter your name.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Mobile number</label>
+                            <input id="phone" name="phone" type="tel" pattern="^[0-9+\-\s()]{7,20}$" class="form-control bg-transparent text-light border-1" placeholder="+91 9876543210" required>
+                            <div class="form-note mt-1">Include country code if outside your country.</div>
+                            <div class="invalid-feedback">Please enter a valid phone number.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email address</label>
+                            <input id="email" name="email" type="email" class="form-control bg-transparent text-light border-1" placeholder="you@example.com" required>
+                            <div class="invalid-feedback">Please enter a valid email.</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Short message (optional)</label>
+                            <textarea id="message" name="message" rows="4" class="form-control bg-transparent text-light border-1" placeholder="Project brief, timelines, or links"></textarea>
+                        </div>
+
+                        <div id="formAlert" class="alert d-none" role="alert"></div>
+
+                        <div class="d-flex gap-2">
+                            <button id="submitBtn" type="submit" class="btn btn-main">Send message</button>
+                            <button id="resetBtn" type="button" class="btn btn-outline-light">Reset</button>
+                        </div>
+
+                        <!-- noscript fallback: opens user's mail client (not guaranteed to deliver) -->
+                        <noscript>
+                            <p class="form-note mt-3">If JavaScript is disabled, this page will open your mail client to send details manually.</p>
+                        </noscript>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="contact-card h-100 d-flex flex-column justify-content-center">
+                    <h5 class="fw-bold mb-2">Contact details</h5>
+                    <p class="lead-muted mb-1"><strong>Email:</strong> yourmail@example.com</p>
+                    <p class="lead-muted mb-1"><strong>Instagram:</strong> @yourusername</p>
+                    <p class="lead-muted mb-1"><strong>Location:</strong> India</p>
+
+                    <hr class="border-secondary my-3">
+
+                    <p class="lead-muted mb-0"><strong>Privacy:</strong> I only use the info you send to reply about your project. I won't share it.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-light pt-5 pb-4 border-top border-secondary mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-12 col-md-4">
+                    <h4 class="fw-bold fs-5">SOURABH</h4>
+                    <p class="lead-muted mt-2 fs-6">Video Editor & Filmmaker creating cinematic visuals with emotion, storytelling, and high-quality editing.</p>
+                </div>
+                <div class="col-12 col-md-3">
+                    <h5 class="fw-bold mb-2 fs-6">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#home" class="text-secondary d-block py-1">Home</a></li>
+                        <li><a href="about.html" class="text-secondary d-block py-1">About</a></li>
+                        <li><a href="index.html#services" class="text-secondary d-block py-1">Services</a></li>
+                        <li><a href="work.html" class="text-secondary d-block py-1">Work</a></li>
+                        <li><a href="contact.html" class="text-secondary d-block py-1">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-5">
+                    <h5 class="fw-bold mb-2 fs-6">Contact</h5>
+                    <p class="text-secondary mb-1 fs-6"><strong>Email:</strong> yourmail@example.com</p>
+                    <p class="text-secondary mb-1 fs-6"><strong>Instagram:</strong> @yourusername</p>
+                    <p class="text-secondary mb-1 fs-6"><strong>Location:</strong> India</p>
+                </div>
+            </div>
+            <hr class="border-secondary mt-4 mb-2">
+            <div class="text-center text-secondary fs-7">
+                © 2025 Sourabh Jadhav. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Set your form endpoint below.
+        // Option A (recommended): Use Formspree or similar form service and replace the URL.
+        //   Example: const FORMSPREE_ENDPOINT = 'https://formspree.io/f/abcdxyz';
+        // Option B: Use your server endpoint that accepts POST (JSON or form-data).
+        const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xldkaakp'; // <-- replace this
+
+        const form = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const alertBox = document.getElementById('formAlert');
+
+        // Basic bootstrap-style client validation
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            form.classList.add('was-validated');
+
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            // Gather form data
+            const data = new FormData(form);
+
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Sending...';
+            alertBox.className = 'alert d-none';
+
+            // If user did not replace FORMSPREE_ENDPOINT, fallback to mailto
+            if (FORMSPREE_ENDPOINT.includes('XXXXXXXX')) {
+                // fallback: open user's mail client with prefilled body
+                const name = data.get('name') || '';
+                const phone = data.get('phone') || '';
+                const email = data.get('email') || '';
+                const message = data.get('message') || '';
+                const subject = encodeURIComponent('Contact from website — ' + name);
+                const body = encodeURIComponent(
+                    `Name: ${name}\nMobile: ${phone}\nEmail: ${email}\n\nMessage:\n${message}`
+                );
+                window.location.href = `mailto:yourmail@example.com?subject=${subject}&body=${body}`;
+                // reset and restore UI
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Send message';
+                return;
+            }
+
+            try {
+                // POST form data. Formspree accepts form-data; many services accept JSON.
+                const res = await fetch(FORMSPREE_ENDPOINT, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'application/json'
+                    },
+                    body: data
+                });
+
+                if (res.ok) {
+                    alertBox.className = 'alert alert-success';
+                    alertBox.innerText = 'Thanks — your message was sent. I will reply soon.';
+                    form.reset();
+                    form.classList.remove('was-validated');
+                } else {
+                    const err = await res.json().catch(()=>null);
+                    alertBox.className = 'alert alert-danger';
+                    alertBox.innerText = (err && err.error) ? err.error : 'Sorry, something went wrong. Please try again.';
+                }
+            } catch (error) {
+                alertBox.className = 'alert alert-danger';
+                alertBox.innerText = 'Network error. Please try again later.';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Send message';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            form.reset();
+            form.classList.remove('was-validated');
+            alertBox.className = 'alert d-none';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About — Sourabh | Video Editor</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root{
+            --accent:#9BD497;
+            --muted:#bfbfbf;
+            --bg:#000;
+        }
+        html,body{height:100%}
+        body{
+            margin:0;
+            background-color:var(--bg);
+            color:#fff;
+            font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            scroll-behavior:smooth;
+        }
+
+        /* NAV */
+        .navbar-brand{font-weight:700;letter-spacing:2px}
+        .navbar.navbar-dark.bg-light.bg-opacity-10{backdrop-filter: blur(6px)}
+
+        /* PAGE HERO */
+        .page-hero{
+            min-height:38vh;
+            display:flex;
+            align-items:center;
+            background:linear-gradient(180deg rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=') center/cover no-repeat;
+            padding:4rem 1rem;
+        }
+        .page-hero h1{font-weight:700;font-size:clamp(1.6rem,3vw,2.4rem)}
+        .lead-muted{color:var(--muted)}
+
+        /* ABOUT CARD */
+        .profile-card{
+            background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+            border:1px solid rgba(255,255,255,0.04);
+            border-radius:12px;
+            padding:1.25rem;
+        }
+        .profile-img{
+            width:100%;
+            max-width:260px;
+            border-radius:10px;
+            object-fit:cover;
+            border:3px solid rgba(255,255,255,0.04);
+        }
+
+        /* SKILLS */
+        .skill-name{font-size:.95rem}
+        .progress{
+            height:10px;
+            background:rgba(255,255,255,0.06);
+            border-radius:999px;
+        }
+        .progress-bar{
+            background:linear-gradient(90deg, #bff5c3, var(--accent));
+        }
+
+        /* TIMELINE */
+        .timeline-item{padding:1rem 0;border-bottom:1px dashed rgba(255,255,255,0.03)}
+        .timeline-year{color:var(--accent);font-weight:700}
+
+        /* TESTIMONIALS */
+        .testimonial{background:rgba(255,255,255,0.02);padding:1rem;border-radius:8px}
+
+        /* CTA */
+        .btn-main{
+            background-color:var(--accent);
+            color:#000;
+            font-weight:600;
+            padding:10px 22px;
+            border-radius:6px;
+        }
+
+        /* FOOTER */
+        footer a{color:var(--muted);text-decoration:none}
+        footer a:hover{color:#fff}
+
+        /* scroll top */
+        #scrollTopBtn{
+            position:fixed;right:24px;bottom:24px;border:none;background:var(--accent);
+            color:#000;padding:10px 12px;border-radius:50%;display:none;z-index:999;
+        }
+        @media(min-width:992px){
+            .page-hero{padding:6rem 2rem}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-light bg-opacity-10 fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">SOURABH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+                <ul class="navbar-nav gap-3">
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-light active" href="about.html">About Me</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="work.html">Work</a></li>
+                    <li class="nav-item"><a class="nav-link text-light" href="index.html#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="page-hero mt-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="mb-2">About Sourabh — Video Editor & Filmmaker</h1>
+                    <p class="lead lead-muted mb-3">
+                        I craft cinematic stories from raw footage — combining editing, color, and sound to give every project emotional clarity and professional polish.
+                    </p>
+                    <a class="btn btn-main me-2" href="#contact">Work Together</a>
+                    <a class="btn btn-outline-light" href="work.html">View Portfolio</a>
+                </div>
+                <div class="col-lg-5 text-lg-end mt-4 mt-lg-0">
+                    <img alt="Sourabh portrait" class="profile-img shadow-sm" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+
+        <!-- QUICK BIO & STATS -->
+        <section class="row g-4 mb-5">
+            <div class="col-lg-7">
+                <div class="profile-card">
+                    <h3 class="fw-bold mb-2">Quick Bio</h3>
+                    <p class="lead-muted mb-2">
+                        I started editing short films and music videos in college and quickly found a passion for storytelling through visuals and sound.
+                        Over the years I have worked on promotional films, YouTube series, weddings, and short documentaries — always focusing on mood, rhythm, and emotion.
+                    </p>
+                    <p class="lead-muted mb-0"><strong>Approach:</strong> clean cuts, thoughtful pacing, cinematic color, and layered sound design.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="profile-card">
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">6+</div>
+                            <div class="lead-muted small">Years</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">200+</div>
+                            <div class="lead-muted small">Projects</div>
+                        </div>
+                        <div class="col-4">
+                            <div class="fs-4 fw-bold">95%</div>
+                            <div class="lead-muted small">Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="mb-5">
+            <h4 class="fw-bold mb-3">Core Skills</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <div class="skill-name">Editing & Storytelling</div>
+                            <div class="text-secondary small">92%</div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:92%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <div class="skill-name">Color Grading</div>
+                            <div class="text-secondary small">88%</div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:88%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <div class="skill-name">Sound Design & Mixing</div>
+                            <div class="text-secondary small">82%</div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:82%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <div class="skill-name">Motion Graphics</div>
+                            <div class="text-secondary small">75%</div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:75%"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <div class="skill-name">Client Collaboration</div>
+                            <div class="text-secondary small">96%</div>
+                        </div>
+                        <div class="progress" role="progressbar" aria-valuenow="96" aria-valuemin="0" aria-valuemax="100">
+                            <div class="progress-bar" style="width:96%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE TIMELINE -->
+        <section class="mb-5">
+            <h4 class="fw-bold mb-3">Experience</h4>
+            <div class="timeline">
+                <div class="timeline-item row align-items-start">
+                    <div class="col-3"><div class="timeline-year">2022 — Present</div></div>
+                    <div class="col-9">
+                        <h6 class="mb-1">Freelance Video Editor & Filmmaker</h6>
+                        <p class="lead-muted mb-0">Editing commercials, social content, and short films for independent creators and small brands.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item row align-items-start">
+                    <div class="col-3"><div class="timeline-year">2020 — 2022</div></div>
+                    <div class="col-9">
+                        <h6 class="mb-1">In-house Editor — XYZ Studios</h6>
+                        <p class="lead-muted mb-0">Handled editing pipelines, collaborated with directors, and delivered final masters for broadcast and web.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item row align-items-start">
+                    <div class="col-3"><div class="timeline-year">2018 — 2020</div></div>
+                    <div class="col-9">
+                        <h6 class="mb-1">Assistant Editor / Color Assistant</h6>
+                        <p class="lead-muted mb-0">Support roles across shoots and post, learning industry workflows and color tools.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TOOLS -->
+        <section class="mb-5">
+            <h4 class="fw-bold mb-3">Tools I Use</h4>
+            <div class="d-flex gap-3 flex-wrap">
+                <span class="badge bg-white text-dark py-2 px-3"><i class="fab fa-adobe me-2"></i>Premiere Pro</span>
+                <span class="badge bg-white text-dark py-2 px-3"><i class="fab fa-adobe me-2"></i>After Effects</span>
+                <span class="badge bg-white text-dark py-2 px-3"><i class="fa-solid fa-film me-2"></i>DaVinci Resolve</span>
+                <span class="badge bg-white text-dark py-2 px-3"><i class="fa-solid fa-wave-square me-2"></i>Audition / Pro Tools</span>
+                <span class="badge bg-white text-dark py-2 px-3"><i class="fa-solid fa-code me-2"></i>Final Cut (occasionally)</span>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="mb-5">
+            <h4 class="fw-bold mb-3">What clients say</h4>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="testimonial">
+                        <p class="mb-2 lead-muted">"Sourabh transformed our rough footage into an emotional story — timely delivery and great communication."</p>
+                        <div class="small"><strong>- Anaya (Director)</strong></div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="testimonial">
+                        <p class="mb-2 lead-muted">"Technical skill and taste — color grade and sound design elevated our promo to the next level."</p>
+                        <div class="small"><strong>- Rahul (Brand Manager)</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT CTA -->
+        <section id="contact" class="mb-5">
+            <div class="profile-card d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+                <div>
+                    <h5 class="fw-bold mb-1">Ready to start your project?</h5>
+                    <p class="lead-muted mb-0">Share your brief and footage — I’ll handle the edit, color, and sound to deliver a cinematic final cut.</p>
+                </div>
+                <div class="text-md-end">
+                    <a class="btn btn-main me-2" href="mailto:yourmail@example.com">Email Me</a>
+                    <a class="btn btn-outline-light" href="work.html">See Work</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-light pt-5 pb-4 border-top border-secondary mt-5">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-12 col-md-4">
+                    <h4 class="fw-bold fs-5">SOURABH</h4>
+                    <p class="lead-muted mt-2 fs-6">Video Editor & Filmmaker creating cinematic visuals with emotion, storytelling, and high-quality editing.</p>
+                    <div class="mt-2">
+                        <a href="#" class="me-2 fs-5"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="me-2 fs-5"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="me-2 fs-5"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <h5 class="fw-bold mb-2 fs-6">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#home" class="text-secondary d-block py-1">Home</a></li>
+                        <li><a href="about.html" class="text-secondary d-block py-1">About</a></li>
+                        <li><a href="index.html#services" class="text-secondary d-block py-1">Services</a></li>
+                        <li><a href="work.html" class="text-secondary d-block py-1">Work</a></li>
+                        <li><a href="index.html#contact" class="text-secondary d-block py-1">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-5">
+                    <h5 class="fw-bold mb-2 fs-6">Contact</h5>
+                    <p class="text-secondary mb-1 fs-6"><strong>Email:</strong> yourmail@example.com</p>
+                    <p class="text-secondary mb-1 fs-6"><strong>Instagram:</strong> @yourusername</p>
+                    <p class="text-secondary mb-1 fs-6"><strong>Location:</strong> India</p>
+                </div>
+            </div>
+
+            <hr class="border-secondary mt-4 mb-2">
+            <div class="text-center text-secondary fs-7">
+                © 2025 Sourabh Jadhav. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-top button -->
+    <button id="scrollTopBtn" onclick="scrollToTop()"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Scroll-to-top
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (document.documentElement.scrollTop > 300) scrollTopBtn.style.display = 'block';
+            else scrollTopBtn.style.display = 'none';
+        });
+        function scrollToTop(){ window.scrollTo({top:0,behavior:'smooth'}); }
+
+        // Simple reveal for progress bars when visible
+        const progressBars = document.querySelectorAll('.progress-bar');
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    const el = e.target;
+                    el.style.transition = 'width 900ms ease';
+                    // width already set inline in markup
+                    obs.unobserve(el);
+                }
+            });
+        }, {threshold: .3});
+        progressBars.forEach(pb => obs.observe(pb));
+    </script>
+</body>
+</html></div></section></div>
